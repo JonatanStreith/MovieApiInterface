@@ -3,6 +3,8 @@ import './App.css'
 import MovieListing from './components/MovieListing'
 import ActorListing from './components/ActorListing'
 import PostMovie from './components/PostMovie'
+import DeleteMovie from './components/DeleteMovie'
+import EditMovie from './components/EditMovie'
 
 
 
@@ -21,10 +23,18 @@ console.log("Updated: ", stamp)
   return (
     <>
 
-
+<div className="flex justify-center">
       <MovieListing updateTrigger={listingUpdated} />
-      <PostMovie updateList={(timestamp) => update(timestamp)} />
-   
+</div>
+
+<div className="flex p-4 gap-4 h-auto">
+
+
+        <div className="flex flex-col">
+      <EditMovie updateList={(timestamp) => update(timestamp)} />
+        
+      </div>
+   </div>
     </>
   )
 }

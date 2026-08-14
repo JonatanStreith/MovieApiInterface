@@ -28,6 +28,7 @@ fetchMovies()
         <table className="mx-auto table table-fixed table-hover">
             <thead>
                 <tr>
+                    <th className='w-1/4'>Id</th>
                     <th className='w-1/4'>Title</th>
                     <th className='w-1/4'>Year</th>
                     <th className='w-1/4'>Duration</th>
@@ -37,6 +38,7 @@ fetchMovies()
             <tbody>
                 {movies.map(movie => (
                 <tr className="hover:bg-slate-200" key={movie.id}>
+                    <td className='w-1/4'>{movie.id}</td>
                     <td className='w-1/4'>{movie.title}</td>
                     <td className='w-1/4'>{movie.year}</td>
                     <td className='w-1/4'>{movie.duration} min.</td>
