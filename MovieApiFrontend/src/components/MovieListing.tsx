@@ -19,6 +19,7 @@ setMovies(() => movies)
 }
 
 useEffect(() =>{
+    console.log("Triggered!", updateTrigger)
 fetchMovies()
 }, [updateTrigger]);
 

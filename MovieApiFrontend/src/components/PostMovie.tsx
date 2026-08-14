@@ -15,7 +15,7 @@ const [duration, setDuration] = useState("")
 
 
 const postMovie = async () => {
-const response = await fetch("http://localhost:5287/api/v1/movies/", {
+await fetch("http://localhost:5287/api/v1/movies/", {
   method: 'POST',
   headers: {
     'Accept': 'application/json',
@@ -27,7 +27,6 @@ const response = await fetch("http://localhost:5287/api/v1/movies/", {
     duration: duration
   })
 })
-await response.json().then(json => console.log(json))
 
 updateList(Date.now())
 

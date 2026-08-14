@@ -13,13 +13,17 @@ import PostMovie from './components/PostMovie'
 function App() {
  const [listingUpdated, setListingUpdated] = useState(0)
 
+ const update = (stamp) => {
+setListingUpdated(stamp)
+console.log("Updated: ", stamp)
+ }
 
   return (
     <>
 
 
       <MovieListing updateTrigger={listingUpdated} />
-      <PostMovie updateList={(timestamp) => setListingUpdated(timestamp)} />
+      <PostMovie updateList={(timestamp) => update(timestamp)} />
    
     </>
   )
