@@ -1,4 +1,5 @@
 import {useState, useEffect} from 'react'
+import  { Link } from 'react-router'
 
 
 export interface MovieDto {
@@ -13,40 +14,49 @@ const MovieListing = ({updateTrigger}) => {
 const [movies, setMovies] = useState<MovieDto[]>([])
 
 const fetchMovies = async () => {
-const response = await fetch("http://localhost:5287/api/v1/movies/")
-const movies = await response.json()
-setMovies(() => movies)
+    const response = await fetch("http://localhost:5287/api/v1/movies/")
+    const movies = await response.json()
+    setMovies(() => movies)
 }
 
 useEffect(() =>{
-    console.log("Triggered!", updateTrigger)
+    console.log("Fetching movies!", updateTrigger)
 fetchMovies()
 }, [updateTrigger]);
 
     return (<>    
-    <div className="w-1/2 bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
+
+    <div className="w-full bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
         <table className="mx-auto table table-fixed table-hover">
             <thead>
                 <tr>
-                    <th className='w-1/4'>Id</th>
+                    <th className='w-1/8'>Id</th>
                     <th className='w-1/4'>Title</th>
-                    <th className='w-1/4'>Year</th>
-                    <th className='w-1/4'>Duration</th>
+                    <th className='w-1/4'>Genre</th>
+                    <th className='w-1/8'>Year</th>
+                    <th className='w-1/8'>Duration</th>
                 </tr>
             </thead>
 
             <tbody>
                 {movies.map(movie => (
+                
+               
                 <tr className="hover:bg-slate-200" key={movie.id}>
-                    <td className='w-1/4'>{movie.id}</td>
-                    <td className='w-1/4'>{movie.title}</td>
-                    <td className='w-1/4'>{movie.year}</td>
-                    <td className='w-1/4'>{movie.duration} min.</td>
+                     <td className='w-1/8'>{movie.id}</td>
+                    <td className='w-1/4'><Link to={`Details/${movie.id}`}>{movie.title}</Link></td>
+                    <td className='w-1/4'>{movie.genre}</td>
+                    <td className='w-1/8'>{movie.year}</td>
+                    <td className='w-1/8'>{movie.duration} min.</td>
                 </tr>
+                
                 ))}
             </tbody>
         </table>
     </div>
+
+
+
     </>)
 }
 

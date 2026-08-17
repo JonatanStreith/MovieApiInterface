@@ -1,42 +1,53 @@
 import {useState} from 'react'
+import  { BrowserRouter, Routes, Route, Link } from 'react-router'
+
 import './App.css'
 import MovieListing from './components/MovieListing'
 import ActorListing from './components/ActorListing'
-import PostMovie from './components/PostMovie'
-import DeleteMovie from './components/DeleteMovie'
 import EditMovie from './components/EditMovie'
 
-
-
+import Home from './pages/Home'
+import About from './pages/About'
+import MovieListPage from './pages/MovieListPage'
+import DetailsPage from './pages/DetailsPage'
 
 
 
 
 function App() {
- const [listingUpdated, setListingUpdated] = useState(0)
 
- const update = (stamp) => {
-setListingUpdated(stamp)
-console.log("Updated: ", stamp)
- }
 
   return (
     <>
 
-<div className="flex justify-center">
-      <MovieListing updateTrigger={listingUpdated} />
-</div>
+<BrowserRouter>
+  <div>
+    <nav>
+      <Link to="/">Filmlista</Link>
 
-<div className="flex p-4 gap-4 h-auto">
+    </nav>
+    <hr/>
+
+    <Routes>
+      <Route path="/" element={<MovieListPage />} />
+      <Route path="Details/:id" element={<DetailsPage />} />
 
 
-        <div className="flex flex-col">
-      <EditMovie updateList={(timestamp) => update(timestamp)} />
-        
-      </div>
-   </div>
+    </Routes>
+
+  </div>
+</BrowserRouter>
+
+<hr/>
+
+
+
+
+
+
     </>
   )
 }
 
 export default App
+

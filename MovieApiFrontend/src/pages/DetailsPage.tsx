@@ -1,0 +1,69 @@
+import { useEffect, useState } from 'react'
+import {useParams} from 'react-router'
+import type MovieDto from '../components/MovieListing'
+
+export interface DetailsDto {
+    movieDetailsId: number,
+    synopsis: string,
+    language: string,
+    budget: number,
+    movieId: number,
+    movieTitle: string,
+    movie: typeof MovieDto
+}
+
+const defaultDetails: DetailsDto = {
+    movieDetailsId : 0,
+    synopsis: "",
+    language: "",
+    budget: 0,
+    movieId: 0,
+    movieTitle: "",
+    movie: null
+}
+
+const DetailsPage = () => {
+const [details, setDetails] = useState<DetailsDto>(defaultDetails)
+
+
+const {id} = useParams()
+
+const fetchDetails = async () => {
+    const response = await fetch(`http://localhost:5287/api/v2/movies/${id}/details`)
+    const details = await response.json()
+    setDetails(() => details)
+}
+
+useEffect(() =>{
+    console.log("Fetching details!")
+fetchDetails()
+console.log(details)
+
+}, []);
+
+    return (<>
+
+
+
+    
+<div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
+    <span className="text-xl">{details.movieTitle}</span>
+
+<div className="mx-auto w-1/2 flex flex-row gap-8 justify-center m6 p-6">
+
+<span>Språk: {details.language}</span>
+<span>Budget: ${details.budget} miljoner</span>
+
+</div>
+<div className="w-full bg-slate-100 items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6" >
+    <span>{details.synopsis}</span>
+</div>
+</div>
+
+
+
+    
+    </>)
+}
+
+export default DetailsPage
