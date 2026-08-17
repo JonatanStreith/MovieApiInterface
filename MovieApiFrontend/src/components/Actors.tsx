@@ -42,7 +42,7 @@ return (<>
                 <tr className="hover:bg-slate-200" key={actor.id}>
                      
                     <td className='w-3/4'>{actor.name}</td>
-                    <td className='w-1/4'>{actor.birthYear} min.</td>
+                    <td className='w-1/4'>{actor.birthYear}</td>
                 </tr>
                 
                 ))}
