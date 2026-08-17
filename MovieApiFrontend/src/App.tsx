@@ -22,14 +22,16 @@ function App() {
 
 <BrowserRouter>
   <div>
-    <nav>
-      <Link to="/">Filmlista</Link> | <Link to="About/">Om oss</Link> | <Link to="Sponsors/">Våra sponsorer</Link>
+    <nav className="text-xl font-bold">
+      <Link to="/">Filmlista</Link> | <Link to="/About">Om oss</Link> | <Link to="/Sponsors">Våra sponsorer</Link>
 
     </nav>
     <hr/>
 
     <Routes>
       <Route path="/" element={<MovieListPage />} />
+      <Route path="/About" element={<MovieListPage />} />
+      <Route path="/Sponsors" element={<MovieListPage />} />
       <Route path="Details/:id" element={<DetailsPage />} />
 
 

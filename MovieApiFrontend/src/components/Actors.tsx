@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react'
-import Actor from './Actor'
+//import Actor from './Actor'
 
 
 export interface Actor {
@@ -25,11 +25,32 @@ fetchActors()
 
 return (<>
 
-<div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-auto gap-4 p-4 m-4">
 
-{actors.map(actor => <Actor actor={actor} />)}
+<table className="mx-auto table table-fixed table-hover">
+            <thead>
+                <tr>
+                    <th className='w-3/4'>Namn</th>
+                    <th className='w-1/4'>År</th>
 
-</div>
+                </tr>
+            </thead>
+
+            <tbody>
+                {actors.map(actor => (
+                
+               
+                <tr className="hover:bg-slate-200" key={actor.id}>
+                     
+                    <td className='w-3/4'>{actor.name}</td>
+                    <td className='w-1/4'>{actor.birthYear} min.</td>
+                </tr>
+                
+                ))}
+            </tbody>
+        </table>
+
+
+
 </>)
 
 

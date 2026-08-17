@@ -20,7 +20,6 @@ const fetchMovies = async () => {
 }
 
 useEffect(() =>{
-    console.log("Fetching movies!", updateTrigger)
 fetchMovies()
 }, [updateTrigger]);
 

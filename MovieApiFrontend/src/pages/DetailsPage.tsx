@@ -3,6 +3,7 @@ import {useParams} from 'react-router'
 import type MovieDto from '../components/MovieListing'
 import Reviews from '../components/Reviews'
 import Actors from '../components/Actors'
+import PostReview from '../components/PostReview'
 
 export interface DetailsDto {
     movieDetailsId: number,
@@ -27,6 +28,7 @@ const defaultDetails: DetailsDto = {
 const DetailsPage = () => {
 const [details, setDetails] = useState<DetailsDto>(defaultDetails)
 
+const [listingUpdated, setListingUpdated] = useState(0)
 
 const {id} = useParams()
 
@@ -40,7 +42,14 @@ useEffect(() =>{
 fetchDetails()
 }, []);
 
-    if(details.movieDetailsId != 0) return (
+    if(details.movieDetailsId == 0) return (
+<>
+    <div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
+        <span>Inga filmdetaljer finns tillgängliga.</span>
+    </div>
+</>)
+
+else return (
 
 <>
     <div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
@@ -56,22 +65,25 @@ fetchDetails()
         </div>
     </div>
 
-<div className="flex flex-row">
+    <div className="flex flex-row">
 
-    <Reviews movieId={details.movieId}/>
-        <Actors movieId= {details.movieId} />
 
-</div>
+        <div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-3/4 gap-6 p-6 m-6">
+            <Reviews movieId={details.movieId} trigger={listingUpdated}/>
+            </div>
+        <div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-1/4 gap-6 p-6 m-6">
+            <Actors movieId= {details.movieId} />
+            </div>
+        
+    </div>
 
+    <div className="flex flex-col w-auto bg-gray rounded-xl border border-slate-400 shadow-sm h-auto p-6 m-6">
+        <PostReview movieId={details.movieId} updateReviews={(timestamp) => setListingUpdated(timestamp)}/>
+    </div>
 </>)
 
-else return (
-<>
-    <div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
-        <span>Inga filmdetaljer finns tillgängliga.</span>
-    </div>
-</>
-)
+
+
 }
 
 export default DetailsPage

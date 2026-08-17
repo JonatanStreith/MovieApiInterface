@@ -8,7 +8,6 @@ const MovieListPage = () => {
 
  const update = (stamp) => {
 setListingUpdated(stamp)
-console.log("Updated: ", stamp)
  }
 
     return (<>

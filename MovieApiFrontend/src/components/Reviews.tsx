@@ -1,15 +1,18 @@
 import {useState, useEffect} from 'react'
 import Review from './Review'
 
-export interface Review {
+export interface ReviewInterface {
+    id: number,
     reviewerName: string,
     comment: string,
     rating: number,
     movieId: number
 }
 
-const Reviews = ({movieId}) => {
-const [reviews, setReviews] = useState<Review[]>([])
+
+
+const Reviews = ({movieId, trigger}) => {
+const [reviews, setReviews] = useState<ReviewInterface[]>([])
 
 const fetchReviews = async () => {
     const response = await fetch(`http://localhost:5287/api/movies/${movieId}/reviews`)
@@ -19,17 +22,32 @@ const fetchReviews = async () => {
 
 useEffect(() =>{
 fetchReviews()
-}, []);
+}, [trigger]);
 
 
 
 return (<>
 
-<div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-auto gap-4 p-4 m-4">
 
-{reviews.map(review => <Review review={review} />)}
 
-</div>
+
+
+        <table className="mx-auto table table-fixed table-hover">
+            <tbody>
+                {reviews.map(review => (
+                
+               
+                <tr className="hover:bg-slate-200" key={review.id}>
+                    <td><Review review={review} /></td>
+                </tr>
+                
+                ))}
+            </tbody>
+        </table>
+
+
+
+
 </>)
 
 
