@@ -10,8 +10,19 @@ export interface MovieDto {
     duration: number
 }
 
-const MovieListing = ({updateTrigger}) => {
+const MovieListing = ({updateTrigger, filter}) => {
 const [movies, setMovies] = useState<MovieDto[]>([])
+
+const fetchMoviesFiltered = async (filter) => {
+    const response = await fetch(`http://localhost:5287/api/v2/movies/?genre=${filter}`)
+    const movies = await response.json()
+    setMovies(() => movies)
+}
+
+useEffect(() =>{
+fetchMoviesFiltered(filter)
+}, [filter]);
+
 
 const fetchMovies = async () => {
     const response = await fetch("http://localhost:5287/api/v1/movies/")
