@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
-//import Actor from './Actor'
+import AddActorBox from './AddActorBox'
+
 
 
 export interface Actor {
@@ -10,6 +11,7 @@ export interface Actor {
 
 const Actors = ({movieId}) => {
 const [actors, setActors] = useState<Actor[]>([])
+const [updateList, setUpdateList] = useState(0)
 
 const fetchActors = async () => {
     const response = await fetch(`http://localhost:5287/api/movies/${movieId}/actors`)
@@ -19,7 +21,7 @@ const fetchActors = async () => {
 
 useEffect(() =>{
 fetchActors()
-}, []);
+}, [updateList]);
 
 
 
@@ -48,7 +50,9 @@ return (<>
                 ))}
             </tbody>
         </table>
+<hr/>
 
+<AddActorBox movieId={movieId} updateList={(time) => setUpdateList(time)}/>
 
 
 </>)
