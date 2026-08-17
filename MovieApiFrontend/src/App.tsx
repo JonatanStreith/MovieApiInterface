@@ -23,7 +23,7 @@ function App() {
 <BrowserRouter>
   <div>
     <nav>
-      <Link to="/">Filmlista</Link>
+      <Link to="/">Filmlista</Link> | <Link to="About/">Om oss</Link> | <Link to="Sponsors/">Våra sponsorer</Link>
 
     </nav>
     <hr/>

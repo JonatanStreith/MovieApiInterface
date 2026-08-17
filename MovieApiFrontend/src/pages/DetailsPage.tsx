@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import {useParams} from 'react-router'
 import type MovieDto from '../components/MovieListing'
+import Reviews from '../components/Reviews'
+import Actors from '../components/Actors'
 
 export interface DetailsDto {
     movieDetailsId: number,
@@ -35,35 +37,41 @@ const fetchDetails = async () => {
 }
 
 useEffect(() =>{
-    console.log("Fetching details!")
 fetchDetails()
-console.log(details)
-
 }, []);
 
-    return (<>
+    if(details.movieDetailsId != 0) return (
 
+<>
+    <div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
+        <span className="text-4xl">{details.movieTitle}</span>
 
+        <div className="mx-auto w-1/2 flex flex-row gap-8 justify-center m6 p-6">
+            <span>Språk: {details.language}</span>
+            <span>Budget: ${details.budget} miljoner</span>
+        </div>
 
-    
-<div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
-    <span className="text-xl">{details.movieTitle}</span>
+        <div className="w-full bg-slate-100 items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6" >
+            <span>{details.synopsis}</span>
+        </div>
+    </div>
 
-<div className="mx-auto w-1/2 flex flex-row gap-8 justify-center m6 p-6">
+<div className="flex flex-row">
 
-<span>Språk: {details.language}</span>
-<span>Budget: ${details.budget} miljoner</span>
+    <Reviews movieId={details.movieId}/>
+        <Actors movieId= {details.movieId} />
 
 </div>
-<div className="w-full bg-slate-100 items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6" >
-    <span>{details.synopsis}</span>
-</div>
-</div>
 
+</>)
 
-
-    
-    </>)
+else return (
+<>
+    <div className="w-auto bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
+        <span>Inga filmdetaljer finns tillgängliga.</span>
+    </div>
+</>
+)
 }
 
 export default DetailsPage
