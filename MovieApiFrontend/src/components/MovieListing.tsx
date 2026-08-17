@@ -21,18 +21,8 @@ const fetchMoviesFiltered = async (filter) => {
 
 useEffect(() =>{
 fetchMoviesFiltered(filter)
-}, [filter]);
+}, [filter, updateTrigger]);
 
-
-const fetchMovies = async () => {
-    const response = await fetch("http://localhost:5287/api/v1/movies/")
-    const movies = await response.json()
-    setMovies(() => movies)
-}
-
-useEffect(() =>{
-fetchMovies()
-}, [updateTrigger]);
 
     return (<>    
 

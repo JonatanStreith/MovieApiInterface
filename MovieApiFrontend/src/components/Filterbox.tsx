@@ -13,7 +13,8 @@ const FilterBox = ({filter}: Props) => {
   <option value="Comedy">Comedy</option>
   <option value="Thriller">Thriller</option>
   <option value="Documentary">Documentary</option>
-  <option value="Erotica">Erotica</option>
+  <option value="Erotica">Erotica</option>  
+  <option value="All">All</option>
 </select>
     </div>
     </>)
