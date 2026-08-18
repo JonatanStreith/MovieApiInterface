@@ -1,19 +1,22 @@
 import {useState} from 'react'
 
 import Button from './Button.tsx'
+import apiCall from '../functions/apiCall.ts';
 
 
 interface Props {
     updateList: (timestamp: number) => void;
+    onLogout,
+    token
 }
 
-const EditMovie = ({updateList}: Props) => {
+const EditMovie = ({updateList, onLogout, token}: Props) => {
 const [id, setId] = useState("")
 const [title, setTitle] = useState("")
 const [genre, setGenre] = useState("")
 const [year, setYear] = useState("")
 const [duration, setDuration] = useState("")
-
+const [error, setError] = useState("")
 
 
 const postMovie = async () => {
@@ -33,16 +36,6 @@ await fetch("http://localhost:5287/api/v1/movies/", {
 updateList(Date.now())
 }
 
-const deleteMovie = async () => {
-await fetch("http://localhost:5287/api/v1/movies/"+ id, {
-  method: 'DELETE',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  }
-})
-updateList(Date.now())
-}
 
 const putMovie = async () => {
 await fetch("http://localhost:5287/api/v1/movies/"+ id, {
@@ -60,6 +53,29 @@ await fetch("http://localhost:5287/api/v1/movies/"+ id, {
 })
 updateList(Date.now())
 }
+
+const deleteMovieOld = async () => {
+await fetch("http://localhost:5287/api/v1/movies/"+ id, {
+  method: 'DELETE',
+  headers: {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+  }
+})
+updateList(Date.now())
+}
+
+
+const deleteMovie = async () => {
+    try {
+      await apiCall(onLogout, token, `/v1/movies/${id}`, { method: 'DELETE' });
+      updateList(Date.now());
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(`Kunde inte radera: ${err.message}`);
+      }
+    }
+  };
 
 
     return (<>

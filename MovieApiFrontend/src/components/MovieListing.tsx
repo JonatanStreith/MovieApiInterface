@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
 import  { Link } from 'react-router'
+import apiCall from '../functions/apiCall'
 
 
 export interface MovieDto {
@@ -10,16 +11,50 @@ export interface MovieDto {
     duration: number
 }
 
-const MovieListing = ({updateTrigger, filter}) => {
-const [movies, setMovies] = useState<MovieDto[]>([])
+interface Props {
+updateTrigger,
+filter,
+onLogout,
+token
+}
 
-const fetchMoviesFiltered = async (filter) => {
+const MovieListing = ({updateTrigger, filter, onLogout, token}: Props) => {
+const [movies, setMovies] = useState<MovieDto[]>([])
+  const [error, setError] = useState<string>('');
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+
+
+
+
+/*const fetchMoviesFiltered = async (filter) => {
     const response = await fetch(`http://localhost:5287/api/v2/movies/?genre=${filter}`)
     const movies = await response.json()
     setMovies(() => movies)
-}
+}*/
 
-useEffect(() =>{
+useEffect(() => {
+    let isMounted = true; 
+const fetchMoviesFiltered = async (filter) => {
+    try {
+        const data = await apiCall<MovieDto[]>(onLogout, token, `/v2/movies/?genre=${filter}`);
+        if (isMounted && data) {
+          setMovies(data);
+        }
+    }catch (err: unknown) {
+        if (isMounted) {
+          if (err instanceof Error) {
+            setError(err.message);
+          } else {
+            setError('Ett okänt fel uppstod vid hämtning av filmer.');
+          }
+        }
+    } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
 fetchMoviesFiltered(filter)
 }, [filter, updateTrigger]);
 

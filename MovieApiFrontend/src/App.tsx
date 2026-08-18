@@ -38,7 +38,7 @@ const [token, setToken] = useState<string>(localStorage.getItem('jwt_token') || 
     <hr/>
 
     <Routes>
-      <Route path="/" element={<MovieListPage token={token} onLogin={handleLogin} />} />
+      <Route path="/" element={<MovieListPage token={token} onLogin={handleLogin} onLogout={handleLogout} />} />
       <Route path="/About" element={<About />} />
       <Route path="/Sponsors" element={<Sponsors />} />
       <Route path="Details/:id" element={<DetailsPage />} />
