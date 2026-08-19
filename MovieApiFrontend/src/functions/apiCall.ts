@@ -15,9 +15,12 @@
 
     if (response.status === 401) {
       if(token) onLogout(); 
-      throw new Error('Din session har gått ut. Vänligen logga in igen.');
+      throw new Error('(${response.status})');
     }
 
+        if (response.status === 404) {
+      throw new Error(`${await response.text()}`);
+    }
     if (!response.ok && response.status !== 204) {
       throw new Error(`Ett API-fel uppstod (${response.status})`);
     }

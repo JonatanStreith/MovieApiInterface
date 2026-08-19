@@ -6,7 +6,7 @@ interface LoginProps {
 } 
 const Login = ({ onLogin }: LoginProps) => {
   const [username, setUsername] = useState<string>('admin'); // Förifyllt
-  const [password, setPassword] = useState<string>('1234');
+  const [password, setPassword] = useState<string>('hemligt');
   const [error, setError] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
 

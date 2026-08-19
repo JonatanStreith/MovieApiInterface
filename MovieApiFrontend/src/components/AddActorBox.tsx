@@ -22,7 +22,7 @@ useEffect(() => {
     let isMounted = true; 
     const fetchAllActors = async () => {
     try {
-        const data = await apiCall<Actor[]>(onLogout, token, `/movies/${movieId}/actors`);
+        const data = await apiCall<Actor[]>(onLogout, token, `/v1/actors`);
         if (isMounted && data) {
           setActors(data);
         }

@@ -29,7 +29,7 @@ useEffect(() => {
     let isMounted = true; 
 const fetchMoviesFiltered = async (filter) => {
     try {
-        const data = await apiCall<MovieDto[]>(onLogout, token, `/v2/movies/?genre=${filter}`);
+        const data = await apiCall<MovieDto[]>(onLogout, token, `/v1/movies/?genre=${filter}`);
         if (isMounted && data) {
           setMovies(data);
         }

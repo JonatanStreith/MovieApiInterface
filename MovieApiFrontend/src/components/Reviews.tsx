@@ -40,7 +40,6 @@ const fetchReviews = async () => {
         const data = await apiCall<ReviewInterface[]>(onLogout, token, `/movies/${movieId}/reviews`);
         if (isMounted && data) {
           setReviews(data);
-          console.log(data)
         }
     }catch (err: unknown) {
         if (isMounted) {

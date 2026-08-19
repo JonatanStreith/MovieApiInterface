@@ -40,7 +40,7 @@ const postMovie = async () => {
 
 const putMovie = async () => {
     try {
-      await apiCall(onLogout, token, `/v1/movies/${id}`,
+      const response = await apiCall(onLogout, token, `/v1/movies/${id}`,
          { method: 'PUT',
           body: JSON.stringify({
             title: title,
@@ -49,6 +49,7 @@ const putMovie = async () => {
             duration: duration
           })
           });
+          console.log(response)
       updateList(Date.now());
     } catch (err: unknown) {
       if (err instanceof Error) {
