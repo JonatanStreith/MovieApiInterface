@@ -1,39 +1,41 @@
 import {useState} from 'react'
 import Button from './Button'
+import apiCall from '../functions/apiCall'
+import ErrorMessage from './Error'
 
 interface Props {
     movieId: number,
     updateReviews: (timestamp: number) => void
+    onLogout,
+    token
 }
 
-const PostReview = ({movieId, updateReviews}: Props) => {
+const PostReview = ({movieId, updateReviews, onLogout, token}: Props) => {
 
     const [name, setName] = useState("")
     const [comment, setComment] = useState("")
     const [rating, setRating] = useState("")
-
-
+const [error, setError] = useState<string>('');
 
 
 const postReview = async () => {
-await fetch(`http://localhost:5287/api/movies/${movieId}/reviews`, {
-  method: 'POST',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    reviewerName: name,
-    comment: comment,
-    rating: rating,
-    movieId: movieId
-  })
-})
-updateReviews(Date.now())
-}
-
-
-
+    try {
+      await apiCall(onLogout, token, `/v1/movies/`,
+         { method: 'POST',
+          body: JSON.stringify({
+            reviewerName: name,
+            comment: comment,
+            rating: rating,
+            movieId: movieId
+          })
+          });
+      updateReviews(Date.now());
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(`${err.message}`);
+      }
+    }
+  };
 
 
     return (<>
@@ -47,6 +49,8 @@ updateReviews(Date.now())
     
     <div className="flex gap-2 justify-between">
       <Button label="Lägg till recension" onClick={postReview} />
+
+    <ErrorMessage error={error} />
 
     </div>
     

@@ -1,6 +1,8 @@
 import {useState, useEffect} from 'react'
 import  { Link } from 'react-router'
 import apiCall from '../functions/apiCall'
+import ErrorMessage from './Error'
+import LoadingScreen from './Loading'
 
 
 export interface MovieDto {
@@ -20,17 +22,8 @@ token
 
 const MovieListing = ({updateTrigger, filter, onLogout, token}: Props) => {
 const [movies, setMovies] = useState<MovieDto[]>([])
-  const [error, setError] = useState<string>('');
-    const [isLoading, setIsLoading] = useState<boolean>(true);
-
-
-
-
-/*const fetchMoviesFiltered = async (filter) => {
-    const response = await fetch(`http://localhost:5287/api/v2/movies/?genre=${filter}`)
-    const movies = await response.json()
-    setMovies(() => movies)
-}*/
+const [error, setError] = useState<string>('');
+const [isLoading, setIsLoading] = useState<boolean>(true);
 
 useEffect(() => {
     let isMounted = true; 
@@ -62,7 +55,9 @@ fetchMoviesFiltered(filter)
     return (<>    
 
     <div className="w-full bg-slate-200 flex flex-col items-center rounded-xl border border-slate-900 shadow-sm m-6 p-6">
-        <table className="mx-auto table table-fixed table-hover">
+        {isLoading? (<LoadingScreen />) :
+               
+        (<table className="mx-auto table table-fixed table-hover">
             <thead>
                 <tr>
                     <th className='w-1/8'>Id</th>
@@ -87,7 +82,11 @@ fetchMoviesFiltered(filter)
                 
                 ))}
             </tbody>
-        </table>
+        </table>)}
+
+
+        <ErrorMessage error={error} />
+
     </div>
 
 

@@ -1,4 +1,5 @@
 import {useState} from 'react'
+import ErrorMessage from './Error';
 
 interface LoginProps {
   onLogin: (token: string) => void;
@@ -43,11 +44,7 @@ const Login = ({ onLogin }: LoginProps) => {
 <div className="mx-auto flex flex-col w-full bg-gray rounded-xl border border-slate-400 shadow-sm h-auto p-6 m-6">
       <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">Logga in</h2>
       
-      {error && (
-        <div className="bg-red-50 text-red-600 p-3 rounded-lg mb-6 text-sm border border-red-200 text-center">
-          {error}
-        </div>
-      )}
+    <ErrorMessage error={error} />
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

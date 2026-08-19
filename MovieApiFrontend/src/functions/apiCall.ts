@@ -8,13 +8,13 @@
         headers['Authorization'] = `Bearer ${token}`;
     }
     
-    const response = await fetch(`http://localhost:5287/api${endpoint}`, {
+    const response = await fetch(`https://localhost:7027/api${endpoint}`, {
       ...options,
       headers: { ...headers, ...options.headers }
     });
 
     if (response.status === 401) {
-      if(token) //onLogout(); 
+      if(token) onLogout(); 
       throw new Error('Din session har gått ut. Vänligen logga in igen.');
     }
 

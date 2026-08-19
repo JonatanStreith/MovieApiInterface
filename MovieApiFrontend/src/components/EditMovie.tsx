@@ -2,6 +2,7 @@ import {useState} from 'react'
 
 import Button from './Button.tsx'
 import apiCall from '../functions/apiCall.ts';
+import ErrorMessage from './Error.tsx';
 
 
 interface Props {
@@ -18,53 +19,43 @@ const [year, setYear] = useState("")
 const [duration, setDuration] = useState("")
 const [error, setError] = useState("")
 
-
 const postMovie = async () => {
-await fetch("http://localhost:5287/api/v1/movies/", {
-  method: 'POST',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    title: title,
-    genre: genre,
-    year: year,
-    duration: duration
-  })
-})
-updateList(Date.now())
-}
-
+    try {
+      await apiCall(onLogout, token, `/v1/movies/`,
+         { method: 'POST',
+          body: JSON.stringify({
+            title: title,
+            genre: genre,
+            year: year,
+            duration: duration
+          })
+          });
+      updateList(Date.now());
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(`${err.message}`);
+      }
+    }
+  };
 
 const putMovie = async () => {
-await fetch("http://localhost:5287/api/v1/movies/"+ id, {
-  method: 'PUT',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    title: title,
-    genre: genre,
-    year: year,
-    duration: duration
-  })
-})
-updateList(Date.now())
-}
-
-const deleteMovieOld = async () => {
-await fetch("http://localhost:5287/api/v1/movies/"+ id, {
-  method: 'DELETE',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  }
-})
-updateList(Date.now())
-}
-
+    try {
+      await apiCall(onLogout, token, `/v1/movies/${id}`,
+         { method: 'PUT',
+          body: JSON.stringify({
+            title: title,
+            genre: genre,
+            year: year,
+            duration: duration
+          })
+          });
+      updateList(Date.now());
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(`Kunde inte ändra: ${err.message}`);
+      }
+    }
+  };
 
 const deleteMovie = async () => {
     try {
@@ -76,7 +67,6 @@ const deleteMovie = async () => {
       }
     }
   };
-
 
     return (<>
     
@@ -93,6 +83,8 @@ const deleteMovie = async () => {
       <Button label="Ändra film" onClick={putMovie} />
     </div>
     
+    <ErrorMessage error={error} />
+
     </div>
     
     

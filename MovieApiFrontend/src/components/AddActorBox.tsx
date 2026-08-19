@@ -1,26 +1,42 @@
 import {useState, useEffect} from 'react'
 import type {Actor} from './Actors.tsx'
 import Button from './Button.tsx'
-
+import apiCall from '../functions/apiCall'
+import ErrorMessage from './Error.tsx'
 
 interface Props {
 movieId: number,
 updateList: (timestamp: number) => void
+onLogout,
+token
 
 }
 
-const AddActorBox = ({movieId, updateList}: Props) => {
+const AddActorBox = ({movieId, updateList, onLogout, token}: Props) => {
 
     const [actors, setActors] = useState<Actor[]>([])
     const [selectedActor, setSelectedActor] = useState("")
+    const [error, setError] = useState<string>('');
 
-const fetchAllActors = async () => {
-    const response = await fetch(`http://localhost:5287/api/actors`)
-    const actors = await response.json()
-    setActors(() => actors)
-}
+useEffect(() => {
+    let isMounted = true; 
+    const fetchAllActors = async () => {
+    try {
+        const data = await apiCall<Actor[]>(onLogout, token, `/movies/${movieId}/actors`);
+        if (isMounted && data) {
+          setActors(data);
+        }
+    }catch (err: unknown) {
+        if (isMounted) {
+          if (err instanceof Error) {
+            setError(err.message);
+          } else {
+            setError('Ett okänt fel uppstod vid hämtning av recensioner.');
+          }
+        }
+    } 
+    }
 
-useEffect(() =>{
 fetchAllActors()
 }, []);
 
@@ -31,15 +47,16 @@ if(selectedActor!="") {
 }
 
 const addAct = async () => {
-await fetch(`http://localhost:5287/api/movies/${movieId}/actors/${selectedActor}`, {
-  method: 'POST',
-  headers: {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  }
-})
-updateList(Date.now())
-}
+    try {
+      await apiCall(onLogout, token, `/movies/${movieId}/actors/${selectedActor}`,
+         { method: 'POST' });
+      updateList(Date.now());
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(`${err.message}`);
+      }
+    }
+  };
 
 
 return (<>
@@ -49,13 +66,17 @@ return (<>
         <option value="">...</option>
         {actors.map(actor => (
 
-        <option value={actor.id}>{actor.name}</option>
+        <option key={actor.id} value={actor.id}>{actor.name}</option>
 
         ))}
 
-</select>
+    </select>
 
-<Button label="Lägg till" onClick={addActor} />
+    <Button label="Lägg till" onClick={addActor} />
+
+    <ErrorMessage error={error} />
+
+
     </div>
 
 
