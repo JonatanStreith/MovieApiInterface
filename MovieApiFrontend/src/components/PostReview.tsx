@@ -1,16 +1,18 @@
-import {useState} from 'react'
+import {useContext, useState} from 'react'
 import Button from './Button'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
+import LoginContext, { LoginProvider } from '../context/LoginContext'
 
 interface Props {
     movieId: number,
     updateReviews: (timestamp: number) => void
-    onLogout,
-    token
+    onLogout
 }
 
-const PostReview = ({movieId, updateReviews, onLogout, token}: Props) => {
+const token = LoginProvider();
+
+const PostReview = ({movieId, updateReviews, onLogout}: Props) => {
 
     const [name, setName] = useState("")
     const [comment, setComment] = useState("")

@@ -1,23 +1,25 @@
-import {useState} from 'react'
+import {useContext, useState} from 'react'
 
 import Button from './Button.tsx'
 import apiCall from '../functions/apiCall.ts';
 import ErrorMessage from './Error.tsx';
+import LoginContext, { LoginProvider } from '../context/LoginContext.ts';
 
 
 interface Props {
     updateList: (timestamp: number) => void;
-    onLogout,
-    token
+    onLogout
 }
 
-const EditMovie = ({updateList, onLogout, token}: Props) => {
+const EditMovie = ({updateList, onLogout}: Props) => {
 const [id, setId] = useState("")
 const [title, setTitle] = useState("")
 const [genre, setGenre] = useState("")
 const [year, setYear] = useState("")
 const [duration, setDuration] = useState("")
 const [error, setError] = useState("")
+
+const token = LoginProvider();
 
 const postMovie = async () => {
     try {

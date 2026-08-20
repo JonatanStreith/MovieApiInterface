@@ -25,7 +25,7 @@ const defaultDetails: DetailsDto = {
     movie: null
 }
 
-const DetailsPage = ({onLogout, token}) => {
+const DetailsPage = ({onLogout}) => {
 const [details, setDetails] = useState<DetailsDto>(defaultDetails)
 
 const [listingUpdated, setListingUpdated] = useState(0)
@@ -69,16 +69,16 @@ else return (
 
 
         <div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-3/4 gap-6 p-6 m-6">
-            <Reviews movieId={details.movieId} trigger={listingUpdated} onLogout={onLogout} token={token} />
+            <Reviews movieId={details.movieId} trigger={listingUpdated} onLogout={onLogout} />
             </div>
         <div className="bg-slate-200 rounded-xl border border-slate-900 flex flex-col w-1/4 gap-6 p-6 m-6">
-            <Actors movieId= {details.movieId} onLogout={onLogout} token={token} />
+            <Actors movieId= {details.movieId} onLogout={onLogout} />
             </div>
         
     </div>
 
     <div className="flex flex-col w-auto bg-gray rounded-xl border border-slate-400 shadow-sm h-auto p-6 m-6">
-        <PostReview movieId={details.movieId} updateReviews={(timestamp) => setListingUpdated(timestamp)}  onLogout={onLogout} token={token}/>
+        <PostReview movieId={details.movieId} updateReviews={(timestamp) => setListingUpdated(timestamp)}  onLogout={onLogout} />
     </div>
 </>)
 

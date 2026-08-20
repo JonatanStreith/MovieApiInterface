@@ -1,8 +1,9 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, useContext} from 'react'
 import AddActorBox from './AddActorBox'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
 import LoadingScreen from './Loading'
+import LoginContext, { LoginProvider } from '../context/LoginContext'
 
 
 export interface Actor {
@@ -11,21 +12,13 @@ export interface Actor {
     birthYear: number
 }
 
-const Actors = ({movieId, onLogout, token}) => {
+const Actors = ({movieId, onLogout}) => {
 const [actors, setActors] = useState<Actor[]>([])
 const [updateList, setUpdateList] = useState(0)
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
 
-/*
-useEffect(() =>{
-const fetchActors = async () => {
-    const response = await fetch(`https://localhost:7027/api/movies/${movieId}/actors`)
-    const actors = await response.json()
-    setActors(() => actors)
-}
-fetchActors()
-}, [updateList]);*/
+const token = LoginProvider();
 
 useEffect(() => {
     let isMounted = true; 

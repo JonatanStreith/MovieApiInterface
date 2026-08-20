@@ -1,4 +1,4 @@
-  import globalValues from "../context/globalValues";
+  import globalValues from '../context/globalValues';
   
   const apiCall = async <T,>(onLogout: () => void, token: string, endpoint: string, options: RequestInit = {}): Promise<T | null> => {
     const headers: HeadersInit = {

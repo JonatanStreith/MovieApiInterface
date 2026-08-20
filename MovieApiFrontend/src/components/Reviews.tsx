@@ -1,8 +1,9 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, useContext} from 'react'
 import Review from './Review'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
 import LoadingScreen from './Loading'
+import LoginContext, { LoginProvider } from '../context/LoginContext'
 
 export interface ReviewInterface {
     id: number,
@@ -12,24 +13,12 @@ export interface ReviewInterface {
     movieId: number
 }
 
+const token = LoginProvider();
 
-
-const Reviews = ({movieId, trigger, onLogout, token}) => {
+const Reviews = ({movieId, trigger, onLogout}) => {
 const [reviews, setReviews] = useState<ReviewInterface[]>([])
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
-
-/*const fetchReviews = async () => {
-    const response = await fetch(`https://localhost:7027/api/movies/${movieId}/reviews`)
-    const reviews = await response.json()
-    setReviews(() => reviews)
-}
-
-useEffect(() =>{
-fetchReviews()
-}, [trigger]);*/
-
-
 
 
 
