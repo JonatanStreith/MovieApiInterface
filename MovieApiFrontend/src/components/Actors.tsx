@@ -17,7 +17,7 @@ const [updateList, setUpdateList] = useState(0)
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
 
-
+/*
 useEffect(() =>{
 const fetchActors = async () => {
     const response = await fetch(`https://localhost:7027/api/movies/${movieId}/actors`)
@@ -25,7 +25,7 @@ const fetchActors = async () => {
     setActors(() => actors)
 }
 fetchActors()
-}, [updateList]);
+}, [updateList]);*/
 
 useEffect(() => {
     let isMounted = true; 

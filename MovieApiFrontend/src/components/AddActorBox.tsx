@@ -34,7 +34,9 @@ useEffect(() => {
             setError('Ett okänt fel uppstod vid hämtning av recensioner.');
           }
         }
-    } 
+    } finally {
+      isMounted = false;
+    }
     }
 
 fetchAllActors()

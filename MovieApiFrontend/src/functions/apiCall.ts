@@ -1,3 +1,5 @@
+  import globalValues from "../context/globalValues";
+  
   const apiCall = async <T,>(onLogout: () => void, token: string, endpoint: string, options: RequestInit = {}): Promise<T | null> => {
     const headers: HeadersInit = {
       'Content-Type': 'application/json'
@@ -8,7 +10,7 @@
         headers['Authorization'] = `Bearer ${token}`;
     }
     
-    const response = await fetch(`https://localhost:7027/api${endpoint}`, {
+    const response = await fetch(`${globalValues.URLstring}${endpoint}`, {
       ...options,
       headers: { ...headers, ...options.headers }
     });

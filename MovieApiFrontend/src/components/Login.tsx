@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import ErrorMessage from './Error';
+import globalValues from '../context/globalValues';
 
 interface LoginProps {
   onLogin: (token: string) => void;
@@ -16,7 +17,7 @@ const Login = ({ onLogin }: LoginProps) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`https://localhost:7027/api/auth/login`, {
+      const response = await fetch(`${globalValues.URLstring}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
