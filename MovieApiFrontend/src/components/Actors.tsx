@@ -3,7 +3,7 @@ import AddActorBox from './AddActorBox'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
 import LoadingScreen from './Loading'
-import LoginContext, { LoginProvider } from '../context/LoginContext'
+import LoginContext from '../context/LoginContext'
 
 
 export interface Actor {
@@ -12,13 +12,14 @@ export interface Actor {
     birthYear: number
 }
 
-const Actors = ({movieId, onLogout}) => {
+const Actors = ({movieId}) => {
 const [actors, setActors] = useState<Actor[]>([])
 const [updateList, setUpdateList] = useState(0)
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
 
-const token = LoginProvider();
+const onLogout =useContext(LoginContext).handleLogout;
+const token =useContext(LoginContext).token;
 
 useEffect(() => {
     let isMounted = true; 
@@ -71,7 +72,7 @@ return (<>
         <ErrorMessage error={error} />
 <hr/>
 
-<AddActorBox movieId={movieId} updateList={(time) => setUpdateList(time)} onLogout={onLogout} token={token}/>
+<AddActorBox movieId={movieId} updateList={(time) => setUpdateList(time)} />
 
 
 </>)

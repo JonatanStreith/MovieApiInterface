@@ -1,15 +1,17 @@
-import {useState} from 'react'
+import {useContext, useState} from 'react'
 import ErrorMessage from './Error';
 import globalValues from '../context/globalValues';
+import LoginContext from '../context/LoginContext';
 
-interface LoginProps {
-  onLogin: (token: string) => void;
-} 
-const Login = ({ onLogin }: LoginProps) => {
+
+const Login = () => {
   const [username, setUsername] = useState<string>('admin'); // Förifyllt
   const [password, setPassword] = useState<string>('hemligt');
   const [error, setError] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+const onLogin =useContext(LoginContext).handleLogin;
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

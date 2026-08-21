@@ -3,7 +3,7 @@ import Review from './Review'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
 import LoadingScreen from './Loading'
-import LoginContext, { LoginProvider } from '../context/LoginContext'
+import LoginContext from '../context/LoginContext'
 
 export interface ReviewInterface {
     id: number,
@@ -13,14 +13,15 @@ export interface ReviewInterface {
     movieId: number
 }
 
-const token = LoginProvider();
 
-const Reviews = ({movieId, trigger, onLogout}) => {
+
+const Reviews = ({movieId, trigger}) => {
 const [reviews, setReviews] = useState<ReviewInterface[]>([])
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
 
-
+const onLogout =useContext(LoginContext).handleLogout;
+const token =useContext(LoginContext).token;
 
 useEffect(() => {
     let isMounted = true; 

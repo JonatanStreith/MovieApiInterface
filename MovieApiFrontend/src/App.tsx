@@ -42,12 +42,12 @@ const [token, setToken] = useState<string>(localStorage.getItem('jwt_token') || 
     <hr/>
 
 
-<LoginContext.Provider value={token}>
+<LoginContext.Provider value={{ token, handleLogin, handleLogout }}>
     <Routes>
-      <Route path="/" element={<MovieListPage onLogin={handleLogin} onLogout={handleLogout} />} />
+      <Route path="/" element={<MovieListPage />} />
       <Route path="/About" element={<About />} />
       <Route path="/Sponsors" element={<Sponsors />} />
-      <Route path="Details/:id" element={<DetailsPage onLogout={handleLogout} />} />
+      <Route path="Details/:id" element={<DetailsPage />} />
 
 
     </Routes>

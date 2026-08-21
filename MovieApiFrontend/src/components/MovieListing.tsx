@@ -3,7 +3,7 @@ import  { Link } from 'react-router'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error'
 import LoadingScreen from './Loading'
-import LoginContext, { LoginProvider } from '../context/LoginContext'
+import LoginContext from '../context/LoginContext'
 
 
 export interface MovieDto {
@@ -16,16 +16,16 @@ export interface MovieDto {
 
 interface Props {
 updateTrigger,
-filter,
-onLogout
+filter
 }
 
-const MovieListing = ({updateTrigger, filter, onLogout}: Props) => {
+const MovieListing = ({updateTrigger, filter}: Props) => {
 const [movies, setMovies] = useState<MovieDto[]>([])
 const [error, setError] = useState<string>('');
 const [isLoading, setIsLoading] = useState<boolean>(true);
 
-const token = LoginProvider();
+const onLogout =useContext(LoginContext).handleLogout;
+const token =useContext(LoginContext).token;
 
 useEffect(() => {
     let isMounted = true; 

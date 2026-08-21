@@ -1,22 +1,23 @@
-import {useState, useEffect} from 'react'
+import {useState, useEffect, useContext} from 'react'
 import type {Actor} from './Actors.tsx'
 import Button from './Button.tsx'
 import apiCall from '../functions/apiCall'
 import ErrorMessage from './Error.tsx'
+import LoginContext from '../context/LoginContext.ts'
 
 interface Props {
 movieId: number,
 updateList: (timestamp: number) => void
-onLogout,
-token
 
 }
 
-const AddActorBox = ({movieId, updateList, onLogout, token}: Props) => {
+const AddActorBox = ({movieId, updateList}: Props) => {
 
     const [actors, setActors] = useState<Actor[]>([])
     const [selectedActor, setSelectedActor] = useState("")
     const [error, setError] = useState<string>('');
+const onLogout =useContext(LoginContext).handleLogout;
+const token =useContext(LoginContext).token;
 
 useEffect(() => {
     let isMounted = true; 

@@ -1,14 +1,22 @@
-import { createContext, useState } from "react";
-
-
+import { createContext } from "react";
 const LoginContext = createContext(undefined);
 
-export function LoginProvider(){
-    const token = localStorage.getItem('jwt_token') || '';
+
+/*const [token, setToken] = useState(localStorage.getItem('jwt_token') || '');
 
 
 
-    return token;
-}
+  // Spara token
+ export const handleLogin = (newToken: string) => {
+    localStorage.setItem('jwt_token', newToken);
+    setToken(newToken);
+  };
+
+  // Logga ut
+ export const handleLogout = () => {    //Just call this when we want to log out
+    localStorage.removeItem('jwt_token');
+    setToken('');
+  };
+*/
 
 export default LoginContext
