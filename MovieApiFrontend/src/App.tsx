@@ -26,21 +26,14 @@ const [token, setToken] = useState<string>(localStorage.getItem('jwt_token') || 
     setToken('');
   };
 
-
-  
-
-
-
   return (
     <>
 <BrowserRouter>
   <div>
     <nav className="text-xl font-bold">
       <Link to="/">Filmlista</Link> | <Link to="/About">Om oss</Link> | <Link to="/Sponsors">Våra sponsorer</Link> {!(token=='') ? (<Button label="Logga ut" onClick={handleLogout} />) : (<></>)}
-
     </nav>
     <hr/>
-
 
 <LoginContext.Provider value={{ token, handleLogin, handleLogout }}>
     <Routes>
@@ -48,8 +41,6 @@ const [token, setToken] = useState<string>(localStorage.getItem('jwt_token') || 
       <Route path="/About" element={<About />} />
       <Route path="/Sponsors" element={<Sponsors />} />
       <Route path="Details/:id" element={<DetailsPage />} />
-
-
     </Routes>
 
 </LoginContext.Provider>

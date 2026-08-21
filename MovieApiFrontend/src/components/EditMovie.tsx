@@ -5,7 +5,6 @@ import apiCall from '../functions/apiCall.ts';
 import ErrorMessage from './Error.tsx';
 import LoginContext from '../context/LoginContext.ts';
 
-
 interface Props {
     updateList: (timestamp: number) => void;
 }
